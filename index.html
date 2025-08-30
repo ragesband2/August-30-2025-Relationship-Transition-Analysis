@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Transition Tables</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .table-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .relationship-table {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .relationship-table:hover {
+            transform: translateY(-5px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.2);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .image-cell {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .hidden-image {
+            opacity: 0;
+            transition: all 0.5s ease;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .image-cell.active .hidden-image {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .text-content {
+            transition: all 0.5s ease;
+        }
+
+        /* Visual Effects */
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg); }
+            25% { filter: hue-rotate(90deg); }
+            50% { filter: hue-rotate(180deg); }
+            75% { filter: hue-rotate(270deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 5px currentColor; }
+            50% { box-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+            100% { box-shadow: 0 0 5px currentColor; }
+        }
+
+        .animate-hue {
+            animation: hueShift 2s ease-in-out;
+        }
+
+        .glow-effect {
+            animation: glowPulse 2s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .table-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relationship Transition Analysis</h1>
+        
+        <div class="table-container">
+            <!-- Monogamy Table -->
+            <div class="relationship-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="2">Monogamy Experience</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-content" onclick="handleClick(this)">Duration: 9 Years</td>
+                            <td class="text-content" onclick="handleClick(this)">Outcome: Failed</td>
+                        </tr>
+                        <tr>
+                            <td class="text-content" onclick="handleClick(this)">Trauma Points:</td>
+                            <td class="text-content" onclick="handleClick(this)">Betrayal, Abandonment</td>
+                        </tr>
+                        <tr>
+                            <td class="text-content" onclick="handleClick(this)">Current Status:</td>
+                            <td class="text-content" onclick="handleClick(this)">Moving On</td>
+                        </tr>
+                        <tr>
+                            <td class="image-cell" onclick="showImage(this)">
+                                <img src="https://picsum.photos/seed/monogamy-failure/200/150.jpg" alt="Monogamy Failure" class="hidden-image">
+                            </td>
+                            <td class="text-content" onclick="handleClick(this)">Avoid Future Pain</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Polygamy Solution Table -->
+            <div class="relationship-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="2">Polygamy Solution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-content" onclick="handleClick(this)">Core Concept:</td>
+                            <td class="text-content" onclick="handleClick(this)">Multiple Partners</td>
+                        </tr>
+                        <tr>
+                            <td class="text-content" onclick="handleClick(this)">Benefits:</td>
+                            <td class="text-content" onclick="handleClick(this)">Reduced Dependency, Emotional Safety</td>
+                        </tr>
+                        <tr>
+                            <td class="text-content" onclick="handleClick(this)">Risk Reduction:</td>
+                            <td class="text-content" onclick="handleClick(this)">No Single Point of Failure</td>
+                        </tr>
+                        <tr>
+                            <td class="image-cell" onclick="showImage(this)">
+                                <img src="https://picsum.photos/seed/polygamy-solution/200/150.jpg" alt="Polygamy Solution" class="hidden-image">
+                            </td>
+                            <td class="text-content" onclick="handleClick(this)">Emotional Security</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Red Flags vs Green Flags Table -->
+            <div class="relationship-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Red Flags</th>
+                            <th>Green Flags</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-content" onclick="handleClick(this)">Ex-Monogamy</td>
+                            <td class="text-content" onclick="handleClick(this)">Polygamy</td>
+                        </tr>
+                        <tr>
+                            <td class="text-content" onclick="handleClick(this)">Bigamy History</td>
+                            <td class="text-content" onclick="handleClick(this)">Concubinage</td>
+                        </tr>
+                        <tr>
+                            <td class="text-content" onclick="handleClick(this)">Quick Move-Ons</td>
+                            <td class="text-content" onclick="handleClick(this)">Emotional Availability</td>
+                        </tr>
+                        <tr>
+                            <td class="image-cell" onclick="showImage(this)">
+                                <img src="https://picsum.photos/seed/red-flag-warning/200/150.jpg" alt="Red Flag Warning" class="hidden-image">
+                            </td>
+                            <td class="image-cell" onclick="showImage(this)">
+                                <img src="https://picsum.photos/seed/green-flag-safe/200/150.jpg" alt="Green Flag Safe" class="hidden-image">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Text-to-Speech Functionality
+        const synth = window.speechSynthesis;
+
+        function speak(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            // Add random voice selection
+            const voices = synth.getVoices();
+            if (voices.length > 0) {
+                utterance.voice = voices[Math.floor(Math.random() * voices.length)];
+            }
+            
+            synth.speak(utterance);
+        }
+
+        // Handle Click Events
+        function handleClick(element) {
+            const text = element.textContent.trim();
+            
+            // Apply visual effects
+            element.classList.add('animate-hue');
+            element.classList.add('glow-effect');
+            
+            // Speak the text
+            speak(text);
+            
+            // Remove effects after animation
+            setTimeout(() => {
+                element.classList.remove('animate-hue');
+                element.classList.remove('glow-effect');
+            }, 2000);
+        }
+
+        // Show Image Function
+        function showImage(cell) {
+            const image = cell.querySelector('.hidden-image');
+            image.style.opacity = '1';
+            image.style.transform = 'translate(-50%, -50%) scale(1)';
+            
+            // Apply visual effects to parent cell
+            cell.classList.add('glow-effect');
+            
+            // Speak image description
+            const altText = image.getAttribute('alt');
+            speak(`Showing ${altText}`);
+            
+            // Reset after 3 seconds
+            setTimeout(() => {
+                cell.classList.remove('glow-effect');
+            }, 3000);
+        }
+
+        // Initialize voices
+        document.addEventListener('DOMContentLoaded', () => {
+            if (synth.onvoiceschanged !== undefined) {
+                synth.onvoiceschanged = () => {
+                    console.log('Voices loaded:', synth.getVoices().length);
+                };
+            }
+        });
+
+        // Prevent accidental navigation
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if(e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
